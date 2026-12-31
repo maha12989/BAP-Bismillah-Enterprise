@@ -4,6 +4,7 @@ export class Store extends DurableObject{
 async login(pw,create){const st=this.ctx.storage,u=await st.get('user'),f=await st.get('fail')||{n:0,t:0};
 if(f.n>=10&&Date.now()-f.t<9e5)return{e:429};
 if(!u&&!create)return{e:404};
+if(u&&create)return{e:409};
 const salt=u?u.salt:crypto.randomUUID(),enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']),
 h=[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:100000},k,256))].join('.');
 if(u&&u.h!==h){await st.put('fail',{n:Date.now()-f.t<9e5?f.n+1:1,t:Date.now()});return{e:401}}
