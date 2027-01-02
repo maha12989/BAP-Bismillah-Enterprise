@@ -229,6 +229,5 @@ const tabs=[['home','হোম'],...Object.entries(PARTS).filter(([k])=>see(k))]
 $('nav').innerHTML=tabs.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="cur=0;tab='${k}';render();scrollTo(0,0)"><span aria-hidden="true">${ic(k)}</span>${l}</button>`).join('');$('view').innerHTML=V[tab]()}
 me=D.users.find(u=>u.id==S.uid);
 render();
-demo();
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
